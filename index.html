@@ -1,1 +1,285 @@
-test
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f2">
+  <meta name="description" content="Sound design portfolio — showreel and selected work.">
+  <title>Sound Designer — Portfolio</title>
+  <style>
+    :root {
+      --paper: #f5f5f2;
+      --ink: #171816;
+      --muted: #777a73;
+      --line: #d9dad4;
+      --accent: #c6f36b;
+      --page: min(1160px, calc(100% - 64px));
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .page { width: var(--page); margin-inline: auto; }
+    .topbar {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      gap: 24px;
+    }
+    .wordmark {
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .top-note, .eyebrow, .index, .meta {
+      font-size: 10px;
+      line-height: 1.4;
+      font-weight: 650;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .top-note { color: var(--muted); }
+    .hero { padding: clamp(66px, 10vw, 132px) 0 86px; }
+    .eyebrow { color: var(--muted); margin: 0 0 24px; }
+    h1 {
+      max-width: 900px;
+      margin: 0;
+      font-size: clamp(48px, 9.2vw, 116px);
+      line-height: .91;
+      letter-spacing: -.085em;
+      font-weight: 650;
+    }
+    .hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 32px;
+      margin-top: 46px;
+    }
+    .intro {
+      max-width: 360px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .text-link span { font-size: 17px; line-height: 10px; transition: transform .2s ease; }
+    .text-link:hover span { transform: translate(3px, -3px); }
+    .showreel { padding-bottom: 104px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .section-head p { margin: 0; color: var(--muted); font-size: 11px; }
+    .video {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      background: #222;
+      aspect-ratio: 16 / 9;
+      text-decoration: none;
+      isolation: isolate;
+    }
+    .video img {
+      display: block;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: .88;
+      transition: transform .6s cubic-bezier(.2,.7,.2,1), opacity .3s ease;
+    }
+    .video:hover img { transform: scale(1.025); opacity: .72; }
+    .play {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      transform: translate(-50%, -50%);
+      width: 66px; height: 66px;
+      display: grid; place-items: center;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 50%;
+      color: white;
+      background: rgba(0,0,0,.15);
+      backdrop-filter: blur(8px);
+    }
+    .play svg { width: 17px; margin-left: 3px; }
+    .video-tag {
+      position: absolute;
+      left: 22px; bottom: 20px;
+      color: white;
+      font-size: 10px;
+      font-weight: 650;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .work { padding-bottom: 100px; }
+    .work-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 18px;
+      margin-bottom: 0;
+    }
+    .work-title h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 600;
+      letter-spacing: -.055em;
+    }
+    .work-title span { color: var(--muted); }
+    .project {
+      display: grid;
+      grid-template-columns: minmax(190px, .8fr) minmax(0, 1.2fr);
+      gap: 48px;
+      align-items: center;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .project-info { display: flex; align-items: baseline; gap: 20px; }
+    .index { color: var(--muted); }
+    .project h3 {
+      margin: 0;
+      font-size: clamp(21px, 3vw, 30px);
+      font-weight: 600;
+      letter-spacing: -.055em;
+    }
+    .project .video { aspect-ratio: 16 / 9; }
+    .project .play { width: 46px; height: 46px; }
+    .project .play svg { width: 13px; }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 24px 0 34px;
+      border-top: 1px solid var(--ink);
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    @media (max-width: 700px) {
+      :root { --page: calc(100% - 36px); }
+      .topbar { min-height: 68px; }
+      .top-note { max-width: 130px; text-align: right; }
+      .hero { padding: 76px 0 64px; }
+      .hero-bottom { align-items: start; flex-direction: column; margin-top: 30px; gap: 24px; }
+      .intro { max-width: 310px; }
+      .showreel { padding-bottom: 76px; }
+      .play { width: 52px; height: 52px; }
+      .project { grid-template-columns: 1fr; gap: 18px; padding: 22px 0 26px; }
+      .project-info { justify-content: space-between; }
+      .project h3 { font-size: 25px; }
+      .work { padding-bottom: 72px; }
+      footer { flex-direction: column; gap: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar page">
+    <a class="wordmark" href="#top">[ YOUR NAME ]</a>
+    <div class="top-note">Sound design · Selected work</div>
+  </header>
+
+  <main id="top" class="page">
+    <section class="hero">
+      <p class="eyebrow">Independent sound designer</p>
+      <h1>Sound that<br>shapes worlds.</h1>
+      <div class="hero-bottom">
+        <p class="intro">Sound design for games, digital products and experiences. Focused on detail, atmosphere and the way things feel.</p>
+        <a class="text-link" href="#showreel">Explore showreel <span>↓</span></a>
+      </div>
+    </section>
+
+    <section class="showreel" id="showreel">
+      <div class="section-head">
+        <h2>01 / Sound design showreel</h2>
+        <p>Selected sound work</p>
+      </div>
+      <!-- Replace SHOWREEL_VIDEO_ID with the ID from your YouTube URL. -->
+      <a class="video" href="https://www.youtube.com/watch?v=SHOWREEL_VIDEO_ID" target="_blank" rel="noopener noreferrer" aria-label="Watch sound design showreel on YouTube">
+        <img src="https://img.youtube.com/vi/SHOWREEL_VIDEO_ID/maxresdefault.jpg" alt="Sound design showreel preview" onerror="this.src='https://img.youtube.com/vi/SHOWREEL_VIDEO_ID/hqdefault.jpg'">
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10-6.5z"/></svg></span>
+        <span class="video-tag">Watch showreel ↗</span>
+      </a>
+    </section>
+
+    <section class="work" id="work">
+      <div class="work-title">
+        <h2>Selected experience</h2>
+        <span class="meta">02 — 04</span>
+      </div>
+
+      <article class="project">
+        <div class="project-info"><span class="index">01</span><h3>PAYRIX</h3></div>
+        <!-- Replace PAYRIX_VIDEO_ID with the YouTube video ID. -->
+        <a class="video" href="https://www.youtube.com/watch?v=PAYRIX_VIDEO_ID" target="_blank" rel="noopener noreferrer" aria-label="Watch Payrix project on YouTube">
+          <img src="https://img.youtube.com/vi/PAYRIX_VIDEO_ID/maxresdefault.jpg" alt="Payrix project video preview" onerror="this.src='https://img.youtube.com/vi/PAYRIX_VIDEO_ID/hqdefault.jpg'">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10-6.5z"/></svg></span>
+          <span class="video-tag">View project ↗</span>
+        </a>
+      </article>
+
+      <article class="project">
+        <div class="project-info"><span class="index">02</span><h3>WARGAMING</h3></div>
+        <!-- Replace WARGAMING_VIDEO_ID with the YouTube video ID. -->
+        <a class="video" href="https://www.youtube.com/watch?v=WARGAMING_VIDEO_ID" target="_blank" rel="noopener noreferrer" aria-label="Watch Wargaming project on YouTube">
+          <img src="https://img.youtube.com/vi/WARGAMING_VIDEO_ID/maxresdefault.jpg" alt="Wargaming project video preview" onerror="this.src='https://img.youtube.com/vi/WARGAMING_VIDEO_ID/hqdefault.jpg'">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10-6.5z"/></svg></span>
+          <span class="video-tag">View project ↗</span>
+        </a>
+      </article>
+
+      <article class="project">
+        <div class="project-info"><span class="index">03</span><h3>INDEPENDENT<br>PROJECTS</h3></div>
+        <!-- Replace INDIE_VIDEO_ID with the YouTube video ID. -->
+        <a class="video" href="https://www.youtube.com/watch?v=INDIE_VIDEO_ID" target="_blank" rel="noopener noreferrer" aria-label="Watch independent projects on YouTube">
+          <img src="https://img.youtube.com/vi/INDIE_VIDEO_ID/maxresdefault.jpg" alt="Independent projects video preview" onerror="this.src='https://img.youtube.com/vi/INDIE_VIDEO_ID/hqdefault.jpg'">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10-6.5z"/></svg></span>
+          <span class="video-tag">View projects ↗</span>
+        </a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="page">
+    <span>© <span id="year">2026</span> [ YOUR NAME ]</span>
+    <span>Sound design portfolio</span>
+  </footer>
+</body>
+</html>
