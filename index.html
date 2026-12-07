@@ -113,6 +113,8 @@
       text-decoration: none;
       isolation: isolate;
     }
+    .video { border: 0; padding: 0; width: 100%; cursor: pointer; }
+    .video iframe { display: block; width: 100%; height: 100%; border: 0; }
     .video img {
       display: block;
       width: 100%; height: 100%;
@@ -231,11 +233,11 @@
         <p>Selected sound work</p>
       </div>
       <!-- Replace SHOWREEL_VIDEO_ID with the ID from your YouTube URL. -->
-      <a class="video" href="https://www.youtube.com/watch?v=1mWkyZC4FrA" target="_blank" rel="noopener noreferrer" aria-label="Watch sound design showreel on YouTube">
-        <img src="https://img.youtube.com/vi/1mWkyZC4FrA/maxresdefault.jpg" alt="Sound design showreel preview" onerror="this.src='https://img.youtube.com/vi/SHOWREEL_VIDEO_ID/hqdefault.jpg'">
+      <button class="video" type="button" data-video-id="1mWkyZC4FrA" aria-label="Play sound design showreel">
+        <img src="https://img.youtube.com/vi/1mWkyZC4FrA/maxresdefault.jpg" alt="Sound design showreel preview" onerror="this.src='https://img.youtube.com/vi/1mWkyZC4FrA/hqdefault.jpg'">
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10-6.5z"/></svg></span>
-        <span class="video-tag">Watch showreel ↗</span>
-      </a>
+        <span class="video-tag">Watch showreel</span>
+      </button>
     </section>
 
     <section class="work" id="work">
@@ -245,33 +247,30 @@
       </div>
 
       <article class="project">
-        <div class="project-info"><span class="index">01</span><h3>PAYRIX</h3></div>
-        <!-- Replace PAYRIX_VIDEO_ID with the YouTube video ID. -->
-        <a class="video" href="https://www.youtube.com/watch?v=j_s0AZ1PPxI" target="_blank" rel="noopener noreferrer" aria-label="Watch Payrix project on YouTube">
-          <img src="https://img.youtube.com/vi/j_s0AZ1PPxI/maxresdefault.jpg" alt="Payrix project video preview" onerror="this.src='https://img.youtube.com/vi/PAYRIX_VIDEO_ID/hqdefault.jpg'">
+        <div class="project-info"><span class="index">01</span><h3>WARGAMING</h3></div>
+        <button class="video" type="button" data-video-id="ErcZpuLo4uI" aria-label="Play Wargaming project">
+          <img src="https://img.youtube.com/vi/ErcZpuLo4uI/maxresdefault.jpg" alt="Wargaming project video preview" onerror="this.src='https://img.youtube.com/vi/ErcZpuLo4uI/hqdefault.jpg'">
           <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10-6.5z"/></svg></span>
-          <span class="video-tag">View project ↗</span>
-        </a>
+          <span class="video-tag">View project</span>
+        </button>
       </article>
 
       <article class="project">
-        <div class="project-info"><span class="index">02</span><h3>WARGAMING</h3></div>
-        <!-- Replace WARGAMING_VIDEO_ID with the YouTube video ID. -->
-        <a class="video" href="https://www.youtube.com/watch?v=ErcZpuLo4uI" target="_blank" rel="noopener noreferrer" aria-label="Watch Wargaming project on YouTube">
-          <img src="https://img.youtube.com/vi/ErcZpuLo4uI/maxresdefault.jpg" alt="Wargaming project video preview" onerror="this.src='https://img.youtube.com/vi/WARGAMING_VIDEO_ID/hqdefault.jpg'">
-          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10-6.5z"/></svg></span>
-          <span class="video-tag">View project ↗</span>
-        </a>
-      </article>
-
-      <article class="project">
-        <div class="project-info"><span class="index">03</span><h3>INDEPENDENT<br>PROJECTS</h3></div>
-        <!-- Replace INDIE_VIDEO_ID with the YouTube video ID. -->
-        <a class="video" href="https://www.youtube.com/watch?v=INDIE_VIDEO_ID" target="_blank" rel="noopener noreferrer" aria-label="Watch independent projects on YouTube">
+        <div class="project-info"><span class="index">02</span><h3>INDEPENDENT<br>PROJECTS</h3></div>
+        <button class="video" type="button" data-video-id="INDIE_VIDEO_ID" aria-label="Play independent projects">
           <img src="https://img.youtube.com/vi/INDIE_VIDEO_ID/maxresdefault.jpg" alt="Independent projects video preview" onerror="this.src='https://img.youtube.com/vi/INDIE_VIDEO_ID/hqdefault.jpg'">
           <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10-6.5z"/></svg></span>
-          <span class="video-tag">View projects ↗</span>
-        </a>
+          <span class="video-tag">View projects</span>
+        </button>
+      </article>
+
+      <article class="project">
+        <div class="project-info"><span class="index">03</span><h3>PAYRIX</h3></div>
+        <button class="video" type="button" data-video-id="j_s0AZ1PPxI" aria-label="Play Payrix project">
+          <img src="https://img.youtube.com/vi/j_s0AZ1PPxI/maxresdefault.jpg" alt="Payrix project video preview" onerror="this.src='https://img.youtube.com/vi/j_s0AZ1PPxI/hqdefault.jpg'">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10-6.5z"/></svg></span>
+          <span class="video-tag">View project</span>
+        </button>
       </article>
     </section>
   </main>
@@ -280,5 +279,21 @@
     <span>© <span id="year">2026</span> ULIANA</span>
     <span>Sound design portfolio</span>
   </footer>
+  <script>
+    document.querySelectorAll('.video[data-video-id]').forEach((video) => {
+      video.addEventListener('click', () => {
+        const videoId = video.dataset.videoId;
+        if (!videoId || videoId.includes('INDIE_VIDEO_ID')) return;
+
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
+        iframe.title = video.getAttribute('aria-label') || 'YouTube video';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.allowFullscreen = true;
+        video.replaceChildren(iframe);
+        video.style.cursor = 'default';
+      });
+    });
+  </script>
 </body>
 </html>
